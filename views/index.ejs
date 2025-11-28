@@ -1,0 +1,112 @@
+<style>
+    /* --- General Page & Typography --- */
+    .landing-wrapper {
+        min-height: 100vh;
+        background-color: #f0f4f8; /* Soft background */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* --- Central Card Container --- */
+    .landing-card {
+        width: 100%;
+        max-width: 400px;
+        background-color: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    /* --- Title/Greeting Styles --- */
+    .greeting-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 1rem;
+    }
+
+    /* --- Paragraph Text Styles --- */
+    .info-paragraph {
+        color: #475569;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* --- Call-to-Action Link Styles --- */
+    .cta-link-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+    
+    .primary-button, .secondary-button {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    /* --- Primary Button (Dashboard/Register) --- */
+    .primary-button {
+        color: #ffffff;
+        background-color: #3b82f6; /* Blue primary color */
+        border: 1px solid #3b82f6;
+    }
+    .primary-button:hover {
+        background-color: #2563eb;
+        transform: translateY(-1px);
+    }
+
+    /* --- Secondary Button (Login) --- */
+    .secondary-button {
+        color: #3b82f6;
+        background-color: #ffffff;
+        border: 1px solid #3b82f6;
+    }
+    .secondary-button:hover {
+        background-color: #eff6ff; /* Light blue background on hover */
+    }
+    
+</style>
+
+<div class="landing-wrapper">
+    <div class="landing-card">
+        
+        <% if (user) { %>
+            <h2 class="greeting-title">
+                👋 Welcome back, **<%= user.name %>**!
+            </h2>
+            <p class="info-paragraph">
+                Ready to continue your work? Access all your tests and features.
+            </p>
+            <div class="cta-link-group">
+                <p>Go to your <a href="/dashboard" class="primary-button">Dashboard</a>.</p>
+            </div>
+            
+        <% } else { %>
+            <h2 class="greeting-title">
+                🚀 Welcome to the Quiz Platform
+            </h2>
+            <p class="info-paragraph">
+                Take the next step: register as a student or a teacher to start creating or taking tests.
+            </p>
+            <div class="cta-link-group">
+                <a href="/auth/register" class="primary-button">
+                    Join Now (Register)
+                </a> 
+                <a href="/auth/login" class="secondary-button">
+                    I have an account (Login)
+                </a>
+            </div>
+        <% } %>
+        
+    </div>
+</div>

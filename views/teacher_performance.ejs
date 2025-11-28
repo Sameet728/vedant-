@@ -1,0 +1,125 @@
+<style>
+    /* --- General Page & Typography --- */
+    .performance-wrapper {
+        min-height: 100vh;
+        background-color: #f8f9fa; /* Light background */
+        padding: 3rem 1.5rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #343a40;
+    }
+
+    /* --- Container & Centering --- */
+    .performance-container {
+        max-width: 960px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        padding: 2rem 2.5rem;
+    }
+
+    /* --- Header Styles --- */
+    .results-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+    }
+
+    .test-details {
+        font-size: 1rem;
+        color: #6c757d;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    /* --- Table Styles --- */
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+        border-radius: 8px;
+        overflow: hidden; /* Ensures rounded corners clip table children */
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .data-table th, .data-table td {
+        padding: 1rem;
+        text-align: left;
+    }
+
+    /* Table Header Styling */
+    .data-table th {
+        background-color: #007bff; /* Primary Blue Header */
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Table Body Row Styling */
+    .data-table td {
+        border-bottom: 1px solid #dee2e6;
+        background-color: #ffffff;
+        color: #495057;
+        font-size: 0.95rem;
+    }
+
+    /* Hover effect for rows */
+    .data-table tbody tr:hover td {
+        background-color: #f8f9fa;
+    }
+
+    /* Last row border removal */
+    .data-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Specific Column Styling */
+    .data-table .score-col {
+        font-weight: 600;
+        color: #28a745; /* Green for score */
+        text-align: center;
+    }
+
+    .data-table .time-col {
+        font-family: monospace;
+        text-align: center;
+    }
+</style>
+
+<div class="performance-wrapper">
+    <div class="performance-container">
+
+        <h2 class="results-title">
+            📊 Performance Dashboard
+        </h2>
+        <p class="test-details">
+            Test: <strong><%= test.title %></strong> (ID: <%= test.testId %>)
+        </p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th style="text-align: center;">Score</th>
+                    <th style="text-align: center;">Time (s)</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% submissions.forEach(s => { %>
+                    <tr>
+                        <td><%= s.student ? s.student.name : 'Unknown' %></td>
+                        <td class="score-col"><%= s.score %></td>
+                        <td class="time-col"><%= s.timeTakenSeconds %></td>
+                        <td><%= s.submittedAt.toLocaleString() %></td>
+                    </tr>
+                <% }) %>
+                </tbody>
+        </table>
+        
+    </div>
+</div>

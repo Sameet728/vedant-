@@ -1,0 +1,331 @@
+<style>
+    /* --- General Page & Typography --- */
+    .test-wrapper {
+        min-height: 100vh;
+        background-color: #f5f7fa; /* Very light background */
+        padding: 2rem 1.5rem 4rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #343a40;
+    }
+
+    /* --- Container & Centering --- */
+    .test-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        padding: 2.5rem;
+    }
+
+    /* --- Header Styles --- */
+    .test-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+    }
+    
+    .test-id {
+        display: block;
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 2rem;
+    }
+
+    /* --- Question Container --- */
+    .question-section {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #e9ecef; /* Subtle separator */
+    }
+
+    .question-section:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    /* --- Question Text --- */
+    .question-text {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+        color: #212529;
+    }
+
+    /* --- Option Label Styling --- */
+    .option-label {
+        display: block;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+        font-size: 1rem;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+    }
+
+    .option-label:hover {
+        background-color: #f8f9fa;
+        border-color: #007bff; /* Highlight border on hover */
+    }
+    
+    /* Hide default radio and style its container */
+    .option-label input[type="radio"] {
+        /* Hides the default radio button */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        border: 2px solid #adb5bd;
+        border-radius: 50%;
+        margin-right: 12px;
+        cursor: pointer;
+        transition: border 0.2s, background-color 0.2s;
+    }
+
+    /* Style the checked state */
+    .option-label input[type="radio"]:checked {
+        border: 6px solid #007bff; /* Blue checked state */
+        background-color: #ffffff;
+    }
+    
+    /* Style the container when the radio is checked */
+    .option-label input[type="radio"]:checked ~ span {
+        color: #007bff;
+        font-weight: 600;
+    }
+
+    /* --- Submit Button Styles --- */
+    .submit-button {
+        display: block;
+        width: 100%;
+        padding: 1rem 1.5rem;
+        margin-top: 3rem; /* Clear separation */
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #28a745; /* Green for completion */
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(40, 167, 69, 0.2);
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .submit-button:hover {
+        background-color: #1e7e34;
+        transform: translateY(-1px);
+    }
+    
+    /* --- STYLES FOR TIMER AND WARNING --- */
+    .timer-bar {
+        background-color: #ffc107; /* Warning Yellow */
+        color: #343a40;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .warning-message {
+        background-color: #dc3545; /* Error Red */
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        text-align: center;
+        font-weight: 600;
+        display: none; /* Initially hidden */
+    }
+</style>
+
+<div class="test-wrapper">
+    <div class="test-container">
+
+        <div class="timer-bar">
+            <span>⏳ Time Remaining:</span>
+            <span id="timer-display">--:--</span>
+        </div>
+        
+        <div id="focus-warning" class="warning-message">
+            🛑 WARNING! You left the test window. Attempts remaining: <span id="warning-count">2</span>
+        </div>
+
+        <h2 class="test-title">
+            🧠 Take Test: <%= test.title %>
+        </h2>
+        <span class="test-id">
+            Test ID: <%= test.testId %>
+        </span>
+        
+        <form id="test-form" method="post" action="/student/submit/<%= test.testId %>">
+            
+            <% test.questions.forEach(function(q, idx){ %>
+                <div class="question-section">
+                    <p class="question-text">
+                        <strong>Q<%= idx+1 %>:</strong> <%= q.text %>
+                    </p>
+                    
+                    <% q.options.forEach(function(opt, i){ %>
+                        <label class="option-label">
+                            <input type="radio" name="answers[<%= idx %>]" value="<%= i %>" required>
+                            <span><%= opt %></span>
+                        </label>
+                    <% }) %>
+                </div>
+            <% }) %>
+
+            <input type="hidden" name="timeTakenClient" id="time-taken-input">
+            
+            <button type="submit" class="submit-button">
+                Submit Test
+            </button>
+        </form>
+        
+    </div>
+</div>
+
+<script>
+    // --- Configuration ---
+    // !!! IMPORTANT: Adjust this value to your test duration !!!
+    // If your backend passes the duration in minutes, use: const TEST_DURATION_SECONDS = <%= test.durationMinutes %> * 60;
+    const TEST_DURATION_SECONDS = 1800; // Defaulting to 30 minutes (1800 seconds).
+    const MAX_WARNINGS = 2; // Warning on 1st and 2nd offense. Auto-submit on 3rd offense (when count > 2).
+
+    // --- DOM Elements ---
+    const timerDisplay = document.getElementById('timer-display');
+    const timeTakenInput = document.getElementById('time-taken-input');
+    const testForm = document.getElementById('test-form');
+    const focusWarning = document.getElementById('focus-warning');
+    const warningCountDisplay = document.getElementById('warning-count');
+
+    // --- State Variables ---
+    let timeRemaining = TEST_DURATION_SECONDS;
+    let warningCount = 0;
+    let timerInterval;
+    let isSubmitting = false; // Flag to prevent multiple submissions
+
+    // --- Core Submission Function ---
+
+    function autoSubmitTest() {
+        if (isSubmitting) return; // Prevent recursive calls
+        isSubmitting = true;
+
+        // 1. Stop timer and remove listeners
+        if (timerInterval) clearInterval(timerInterval);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        window.removeEventListener('blur', handleBlur);
+        window.removeEventListener('focus', handleFocus);
+        window.onbeforeunload = null; // Clear unload warning
+
+        alert("Test forcibly submitted due to time expiry or policy violation.");
+        
+        // 2. Calculate final time taken
+        timeTakenInput.value = TEST_DURATION_SECONDS - timeRemaining;
+
+        // 3. Disable button and submit form
+        const submitButton = document.querySelector('.submit-button');
+        if (submitButton) submitButton.disabled = true;
+
+        // Crucial: Use submit() to fire the form action
+        testForm.submit();
+    }
+
+    // --- Timer Functions ---
+
+    function formatTime(totalSeconds) {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function updateTimer() {
+        if (timeRemaining <= 0) {
+            timerDisplay.textContent = "00:00";
+            autoSubmitTest();
+            return;
+        }
+
+        timeRemaining--;
+        timerDisplay.textContent = formatTime(timeRemaining);
+        timeTakenInput.value = TEST_DURATION_SECONDS - timeRemaining;
+    }
+
+    // --- Focus Protection Functions ---
+
+    function triggerWarning() {
+        warningCount++;
+        
+        if (warningCount > MAX_WARNINGS) {
+            // 3rd offense (count > 2) - Auto-submit test immediately
+            autoSubmitTest();
+        } else {
+            // Show warning
+            const attemptsRemaining = MAX_WARNINGS - warningCount + 1;
+            warningCountDisplay.textContent = attemptsRemaining;
+            focusWarning.style.display = 'block';
+
+            if (attemptsRemaining === 1) {
+                focusWarning.textContent = "🛑 FINAL WARNING! You left the test window. Next offense submits the test.";
+            }
+        }
+    }
+
+    // Listener 1: The standard W3C event for tab switching/minimization
+    function handleVisibilityChange() {
+        if (document.hidden) {
+            triggerWarning();
+        } else {
+            // User returned to the tab
+            focusWarning.style.display = 'none';
+        }
+    }
+
+    // Listener 2 & 3: Backup events for when the window loses focus (e.g., Alt+Tab, opening Start Menu)
+    function handleBlur() {
+        // Blur fires when the window loses focus. Check visibility to avoid double-counting.
+        if (document.visibilityState === 'visible') { 
+            triggerWarning();
+        }
+    }
+    
+    function handleFocus() {
+        // Clear warning when the window regains focus
+        focusWarning.style.display = 'none';
+    }
+    
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Start the Timer
+        timerDisplay.textContent = formatTime(TEST_DURATION_SECONDS);
+        timerInterval = setInterval(updateTimer, 1000);
+
+        // 2. Set up Focus Protection Listeners (multiple layers)
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('blur', handleBlur);
+        window.addEventListener('focus', handleFocus); // To ensure warning is hidden on return
+
+        // 3. Finalize time taken on manual submission
+        testForm.addEventListener('submit', () => {
+            if (timerInterval) clearInterval(timerInterval);
+            timeTakenInput.value = TEST_DURATION_SECONDS - timeRemaining;
+        });
+        
+        // 4. Prevent accidental browser closing/navigation
+        window.onbeforeunload = function() {
+            if (!isSubmitting) {
+                return "Your test is still active. Are you sure you want to leave? Your answers may not be saved.";
+            }
+        };
+    });
+</script>

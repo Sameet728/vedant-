@@ -1,0 +1,176 @@
+<style>
+    /* --- General Page & Typography --- */
+    .teacher-dashboard-wrapper {
+        min-height: 100vh;
+        background-color: #f8f9fa; /* Very light gray/off-white background */
+        padding: 3rem 1.5rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #343a40; /* Dark text for readability */
+    }
+
+    /* --- Container & Centering --- */
+    .dashboard-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        padding: 2rem 2.5rem;
+    }
+
+    /* --- Header Styles --- */
+    .main-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    /* --- Create Button Link --- */
+    .create-test-link {
+        display: inline-block;
+        margin-bottom: 2rem;
+        text-decoration: none;
+    }
+    .create-test-button {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #007bff; /* Primary Blue */
+        border: none;
+        border-radius: 8px;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+    .create-test-button:hover {
+        background-color: #0056b3;
+        transform: translateY(-1px);
+    }
+    
+    /* --- Test List Header --- */
+    .list-header {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 1rem;
+        padding-top: 1rem;
+    }
+
+    /* --- Unordered List (Tests) --- */
+    .test-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    /* --- List Item (Individual Test) --- */
+    .test-list li {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1rem;
+        color: #343a40;
+        background-color: #ffffff;
+        transition: background-color 0.15s;
+    }
+
+    .test-list li:hover {
+        background-color: #f8f9fa;
+    }
+
+    .test-list li:last-child {
+        border-bottom: none;
+    }
+    
+    /* --- EJS Data Styling --- */
+    .test-info strong {
+        font-weight: 600;
+        color: #212529;
+    }
+    .test-id {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #e9ecef;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        margin-left: 0.5rem;
+        color: #495057;
+    }
+
+    /* --- Performance Link Styling --- */
+    .performance-link {
+        color: #28a745; /* Green for performance link */
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.15s;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #28a745;
+        border-radius: 4px;
+    }
+    .performance-link:hover {
+        color: #1e7e34;
+        background-color: #d4edda;
+    }
+    
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 600px) {
+        .test-list li {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .performance-link {
+            width: 100%;
+            text-align: center;
+            padding: 0.5rem;
+        }
+    }
+</style>
+
+<div class="teacher-dashboard-wrapper">
+    <div class="dashboard-container">
+        
+        <h2 class="main-title">
+            👩‍🏫 Teacher Dashboard
+        </h2>
+        
+        <p class="create-test-link">
+            <a href="/teacher/create" class="create-test-button">
+                ➕ Create a new test
+            </a>
+        </p>
+
+        <hr>
+
+        <h3 class="list-header">
+            Your Created Tests
+        </h3>
+        
+        <ul class="test-list">
+            <% tests.forEach(t => { %>
+                <li>
+                    <span class="test-info">
+                        <strong><%= t.title %></strong> 
+                        — ID: <span class="test-id"><%= t.testId %></span>
+                    </span>
+                    <a href="/teacher/performance/<%= t.testId %>" class="performance-link">
+                        View Performance
+                    </a>
+                </li>
+            <% }) %>
+            </ul>
+        
+    </div>
+</div>

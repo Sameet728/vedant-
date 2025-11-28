@@ -1,0 +1,220 @@
+<style>
+    /* --- Global Container Styles ---
+    Sets up the full screen, light background, and centers the form box.
+    */
+    .form-container-wrapper {
+        min-height: 100vh;
+        background-color: #f9fafb; /* bg-gray-50 equivalent */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem; /* p-6 equivalent */
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* --- Main Form Box Styles ---
+    The white, rounded, shadowed card containing the form.
+    */
+    .form-box {
+        width: 100%;
+        max-width: 500px; /* max-w-lg equivalent */
+        background-color: #ffffff;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl equivalent */
+        border-radius: 0.75rem; /* rounded-xl equivalent */
+        padding: 2rem; /* p-8 equivalent */
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem; /* space-y-6 equivalent for overall container */
+    }
+
+    /* --- Header Styles ---
+    Title styling.
+    */
+    .form-title {
+        font-size: 1.875rem; /* text-3xl equivalent */
+        font-weight: 800; /* font-extrabold equivalent */
+        color: #111827; /* text-gray-900 equivalent */
+        text-align: center;
+        letter-spacing: -0.025em; /* tracking-tight equivalent */
+        margin-bottom: 0.5rem;
+    }
+
+    /* --- Form Field Grouping ---
+    Spacing between form fields.
+    */
+    .form-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem; /* space-y-6 equivalent for form elements */
+    }
+
+    /* --- Label Styles ---
+    Standard label appearance.
+    */
+    .form-label {
+        display: block;
+        font-size: 0.875rem; /* text-sm equivalent */
+        font-weight: 500; /* font-medium equivalent */
+        color: #374151; /* text-gray-700 equivalent */
+        margin-bottom: 0.25rem; /* mb-1 equivalent */
+    }
+
+    /* --- Input & Textarea Base Styles ---
+    Applies to all text inputs and textareas.
+    */
+    .form-input-base {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 1rem; /* py-2 px-4 equivalent */
+        border: 1px solid #d1d5db; /* border border-gray-300 equivalent */
+        border-radius: 0.5rem; /* rounded-lg equivalent */
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm equivalent */
+        color: #1f2937;
+        font-size: 0.875rem; /* sm:text-sm equivalent */
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    /* Focus state for inputs */
+    .form-input-base:focus {
+        outline: none;
+        border-color: #4f46e5; /* focus:border-indigo-500 equivalent */
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); /* focus:ring-indigo-500 equivalent */
+    }
+
+    /* Textarea specific adjustments */
+    textarea.form-input-base {
+        resize: vertical;
+    }
+
+    /* --- Grid Layout for Duration/Questions ---
+    For the two side-by-side number inputs.
+    */
+    .grid-2-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem; /* gap-4 equivalent */
+    }
+
+    /* --- Submit Button Styles ---
+    Primary call-to-action button.
+    */
+    .form-button {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 0.75rem 1rem; /* py-3 px-4 equivalent */
+        border: 1px solid transparent;
+        border-radius: 0.5rem; /* rounded-lg equivalent */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); /* shadow-md equivalent */
+        font-size: 1rem; /* text-base equivalent */
+        font-weight: 500; /* font-medium equivalent */
+        color: #ffffff;
+        background-color: #4f46e5; /* bg-indigo-600 equivalent */
+        cursor: pointer;
+        transition: background-color 0.15s ease-in-out;
+    }
+
+    .form-button:hover {
+        background-color: #4338ca; /* hover:bg-indigo-700 equivalent */
+    }
+
+    .form-button:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.5); /* focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 equivalent */
+    }
+
+    /* --- Footer Note Styles ---
+    Small disclaimer text.
+    */
+    .form-note {
+        font-size: 0.75rem; /* text-xs equivalent */
+        text-align: center;
+        color: #6b7280; /* text-gray-500 equivalent */
+        margin-top: 1rem; /* mt-4 equivalent */
+    }
+</style>
+
+<div class="form-container-wrapper">
+    <div class="form-box">
+        
+        <h2 class="form-title">
+            📝 Create New Test
+        </h2>
+        
+        <form method="post" action="/teacher/create" class="form-fields">
+            
+            <div>
+                <label for="title" class="form-label">Test Title</label>
+                <input 
+                    id="title" 
+                    name="title" 
+                    type="text" 
+                    required 
+                    placeholder="e.g., Chapter 1 Algebra Quiz"
+                    class="form-input-base"
+                >
+            </div>
+            
+            <div>
+                <label for="topic" class="form-label">Topic</label>
+                <input 
+                    id="topic" 
+                    name="topic" 
+                    type="text" 
+                    required 
+                    placeholder="e.g., Quadratic Equations"
+                    class="form-input-base"
+                >
+            </div>
+
+            <div>
+                <label for="syllabus" class="form-label">Syllabus / Notes</label>
+                <textarea 
+                    id="syllabus" 
+                    name="syllabus" 
+                    rows="4"
+                    placeholder="Briefly describe the content to be covered. This helps in question generation."
+                    class="form-input-base"
+                ></textarea>
+            </div>
+
+            <div class="grid-2-col">
+                
+                <div>
+                    <label for="durationMinutes" class="form-label">Duration (minutes)</label>
+                    <input 
+                        id="durationMinutes" 
+                        name="durationMinutes" 
+                        type="number" 
+                        value="30"
+                        min="5"
+                        class="form-input-base"
+                    >
+                </div>
+                
+                <div>
+                    <label for="numQuestions" class="form-label">Number of Questions</label>
+                    <input 
+                        id="numQuestions" 
+                        name="numQuestions" 
+                        type="number" 
+                        value="5"
+                        min="1"
+                        class="form-input-base"
+                    >
+                </div>
+            </div>
+
+            <button 
+                type="submit"
+                class="form-button"
+            >
+                🚀 Create Test (Generate Questions)
+            </button>
+            
+            <p class="form-note">
+                *Questions will be generated automatically via Gemini if configured.
+            </p>
+        </form>
+    </div>
+</div>

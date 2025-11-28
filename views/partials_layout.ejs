@@ -1,0 +1,139 @@
+<style>
+    /* --- Base Reset & Typography --- */
+    :root {
+        --primary-color: #4f46e5; /* Indigo */
+        --secondary-color: #10b981; /* Emerald */
+        --text-dark: #1f2937;
+        --text-light: #4b5563;
+        --bg-light: #f9fafb;
+    }
+    
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        line-height: 1.6;
+    }
+
+    /* --- Header Styles --- */
+    header {
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    header h1 a {
+        text-decoration: none;
+        color: var(--primary-color);
+        transition: color 0.2s;
+    }
+
+    header h1 a:hover {
+        color: #3730a3;
+    }
+
+    /* --- Navigation Styles --- */
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    nav span {
+        font-size: 0.9rem;
+        color: var(--text-light);
+    }
+    
+    nav a {
+        text-decoration: none;
+        color: var(--text-light);
+        font-weight: 500;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        transition: background-color 0.2s, color 0.2s;
+    }
+    
+    /* Login/Register/Dashboard/Logout button styling */
+    nav a[href*="/auth/login"], 
+    nav a[href*="/auth/register"] {
+        background-color: var(--primary-color);
+        color: #ffffff;
+    }
+    nav a[href*="/auth/login"]:hover, 
+    nav a[href*="/auth/register"]:hover {
+        background-color: #3730a3;
+    }
+    
+    nav a[href*="/dashboard"],
+    nav a[href*="/auth/logout"] {
+        color: var(--text-light);
+    }
+    nav a[href*="/dashboard"]:hover,
+    nav a[href*="/auth/logout"]:hover {
+        background-color: #f3f4f6;
+    }
+
+    /* --- Main Content Area --- */
+    main {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+        min-height: calc(100vh - 150px); /* Ensures minimum height */
+    }
+
+    /* --- Footer Styles --- */
+    footer {
+        text-align: center;
+        padding: 1rem;
+        border-top: 1px solid #e5e7eb;
+        background-color: #ffffff;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        margin-top: auto; /* Pushes footer to the bottom */
+    }
+</style>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title><%= title || 'Quiz Platform' %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+    </head>
+<body>
+    <header>
+        <h1><a href="/">Quiz Platform</a></h1>
+        <nav>
+            <% if (user) { %>
+                <span>👋 Welcome **<%= user.name %>** (<%= user.role %>)</span>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/auth/logout">Logout</a>
+            <% } else { %>
+                <a href="/auth/login">Login</a>
+                <a href="/auth/register">Register</a>
+            <% } %>
+        </nav>
+    </header>
+    <main>
+        <%- body %>
+    </main>
+    <footer>
+        <p>© 2025 Quiz Platform | Generated scaffold - edit and extend as needed.</p>
+    </footer>
+</body>
+</html>

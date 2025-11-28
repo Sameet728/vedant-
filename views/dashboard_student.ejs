@@ -1,0 +1,137 @@
+<style>
+    /* --- Global Container Styles --- */
+    .dashboard-wrapper {
+        min-height: 100vh;
+        background-color: #f0f4f8; /* Light blue-gray background */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* --- Dashboard Card Styles --- */
+    .dashboard-card {
+        width: 100%;
+        max-width: 450px;
+        background-color: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    /* --- Header Styles --- */
+    .dashboard-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b; /* Darker text */
+        margin-bottom: 1.5rem;
+    }
+
+    /* --- Description Paragraph --- */
+    .dashboard-description {
+        color: #475569;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* --- Form/Input Area Styles --- */
+    .join-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .test-id-input {
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1; /* Light gray border */
+        border-radius: 8px;
+        font-size: 1rem;
+        width: 100%;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .test-id-input:focus {
+        outline: none;
+        border-color: #3b82f6; /* Blue focus */
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* --- Button Styles (Join Test) --- */
+    .join-button, .full-link-button {
+        display: inline-block;
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #3b82f6; /* Primary blue */
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none; /* For the anchor tag version */
+        transition: background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .join-button:hover, .full-link-button:hover {
+        background-color: #2563eb; /* Darker blue on hover */
+    }
+
+    /* --- Separator Style --- */
+    .separator {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 1.5rem 0;
+        color: #94a3b8;
+        font-size: 0.875rem;
+    }
+    .separator::before, .separator::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .separator:not(:empty)::before {
+        margin-right: .5rem;
+    }
+    .separator:not(:empty)::after {
+        margin-left: .5rem;
+    }
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard-card">
+        
+        <h2 class="dashboard-title">
+            📚 Student Dashboard
+        </h2>
+        
+        <p class="dashboard-description">
+            Welcome! To begin a test, please enter the unique Test ID provided by your teacher below.
+        </p>
+
+        <form method="get" action="/student/join" class="join-form">
+            <input 
+                name="testId" 
+                type="text" 
+                required 
+                placeholder="Enter Test ID (e.g., 9A72B-XYZ)" 
+                class="test-id-input"
+                aria-label="Test ID"
+            >
+            <button type="submit" class="join-button">
+                🚀 Start Test
+            </button>
+        </form>
+        
+        <div class="separator">OR</div>
+
+        <p>
+            <a href="/student/join" class="full-link-button">
+                Join Test Directly
+            </a>
+        </p>
+        
+    </div>
+</div>

@@ -1,0 +1,134 @@
+<style>
+    /* --- General Page & Typography --- */
+    .login-wrapper {
+        min-height: 100vh;
+        background-color: #f0f4f8; /* Soft background */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* --- Form Card Container --- */
+    .login-card {
+        width: 100%;
+        max-width: 380px;
+        background-color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    /* --- Header Styles --- */
+    .form-header {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 2rem;
+    }
+
+    /* --- Form Styling --- */
+    .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem; /* Spacing between input groups */
+        width: 100%;
+    }
+
+    /* --- Input Group (Label + Input) --- */
+    .input-group {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #475569;
+    }
+
+    /* --- Input Field Styling --- */
+    .login-input {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 1rem;
+        color: #1e293b;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .login-input:focus {
+        outline: none;
+        border-color: #3b82f6; /* Blue focus */
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* --- Submit Button Styles --- */
+    .login-button {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        margin-top: 0.5rem; /* Extra spacing above button */
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #0d9488; /* Teal primary color */
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .login-button:hover {
+        background-color: #0f766e; /* Darker teal on hover */
+        transform: translateY(-1px);
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        
+        <h2 class="form-header">
+            👤 Account Login
+        </h2>
+        
+        <form method="post" action="/auth/login" class="login-form">
+            
+            <div class="input-group">
+                <label class="form-label" for="email-input">Email:</label>
+                <input 
+                    id="email-input" 
+                    type="email" 
+                    name="email" 
+                    required
+                    placeholder="you@example.com"
+                    class="login-input"
+                >
+            </div>
+            
+            <div class="input-group">
+                <label class="form-label" for="password-input">Password:</label>
+                <input 
+                    id="password-input" 
+                    type="password" 
+                    name="password" 
+                    required
+                    placeholder="Enter your password"
+                    class="login-input"
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+        </form>
+        
+    </div>
+</div>

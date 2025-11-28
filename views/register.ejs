@@ -1,0 +1,162 @@
+<style>
+    /* --- General Page & Typography --- */
+    .register-wrapper {
+        min-height: 100vh;
+        background-color: #f0f4f8; /* Soft background */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* --- Form Card Container --- */
+    .register-card {
+        width: 100%;
+        max-width: 400px;
+        background-color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    /* --- Header Styles --- */
+    .form-header {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 2rem;
+    }
+
+    /* --- Form Styling --- */
+    .register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem; /* Spacing between input groups */
+        width: 100%;
+    }
+
+    /* --- Input Group (Label + Input/Select) --- */
+    .input-group {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #475569;
+    }
+
+    /* --- Input & Select Field Styling --- */
+    .register-input, .register-select {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 1rem;
+        color: #1e293b;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        /* Ensure select maintains height */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23475569%22%20d%3D%22M287%2069.9a14.2%2014.2%200%200%200-10.2-4.2H15.6A14.2%2014.2%200%200%200%205.4%2069.9a14.2%2014.2%200%200%200%200%2020.2l130.6%20130.6a14.2%2014.2%200%200%200%2020.2%200L287%2090.1a14.2%2014.2%200%200%200%200-20.2z%22%2F%3E%3C%2Fsvg%3E');
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 0.6em;
+        padding-right: 2.5rem; /* Make room for the arrow */
+    }
+
+    .register-input:focus, .register-select:focus {
+        outline: none;
+        border-color: #3b82f6; /* Blue focus */
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* --- Submit Button Styles --- */
+    .register-button {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        margin-top: 0.75rem; /* Extra spacing above button */
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #10b981; /* Emerald green primary color */
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .register-button:hover {
+        background-color: #059669; /* Darker green on hover */
+        transform: translateY(-1px);
+    }
+</style>
+
+<div class="register-wrapper">
+    <div class="register-card">
+        
+        <h2 class="form-header">
+            ✨ Create Account
+        </h2>
+        
+        <form method="post" action="/auth/register" class="register-form">
+            
+            <div class="input-group">
+                <label class="form-label" for="name-input">Name:</label>
+                <input 
+                    id="name-input"
+                    name="name" 
+                    required
+                    placeholder="Full Name"
+                    class="register-input"
+                >
+            </div>
+            
+            <div class="input-group">
+                <label class="form-label" for="email-input">Email:</label>
+                <input 
+                    id="email-input"
+                    type="email" 
+                    name="email" 
+                    required
+                    placeholder="you@example.com"
+                    class="register-input"
+                >
+            </div>
+            
+            <div class="input-group">
+                <label class="form-label" for="password-input">Password:</label>
+                <input 
+                    id="password-input"
+                    type="password" 
+                    name="password" 
+                    required
+                    placeholder="Create a password"
+                    class="register-input"
+                >
+            </div>
+            
+            <div class="input-group">
+                <label class="form-label" for="role-select">Role:</label>
+                <select id="role-select" name="role" required class="register-select">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+            </div>
+
+            <button type="submit" class="register-button">
+                Register
+            </button>
+        </form>
+        
+    </div>
+</div>

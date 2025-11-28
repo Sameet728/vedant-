@@ -1,0 +1,170 @@
+<style>
+    /* --- General Page & Typography --- */
+    .results-wrapper {
+        min-height: 100vh;
+        background-color: #f8f9fa; /* Light background */
+        padding: 3rem 1.5rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #343a40;
+    }
+
+    /* --- Results Card Container --- */
+    .results-card {
+        max-width: 700px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        padding: 2.5rem;
+    }
+
+    /* --- Header Styles --- */
+    .results-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    /* --- Score and Time Summary --- */
+    .summary-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+    }
+
+    .summary-item {
+        font-size: 1.1rem;
+        color: #495057;
+        padding: 0.75rem 1.25rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        flex-grow: 1;
+        text-align: center;
+        margin: 0 0.5rem;
+    }
+
+    .summary-label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        color: #6c757d;
+    }
+
+    .score-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #28a745; /* Success Green for Score */
+    }
+    
+    .time-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #007bff; /* Primary Blue for Time */
+    }
+
+    /* --- Answers Section Header --- */
+    .answers-header {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #343a40;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    /* --- Answer List Styling --- */
+    .answer-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .answer-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px dashed #e9ecef;
+        font-size: 1rem;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .answer-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .question-ref {
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+    
+    .selected-option {
+        font-weight: 500;
+        color: #4f46e5; /* Indigo highlight */
+        background-color: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 500px) {
+        .summary-section {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .summary-item {
+            width: 100%;
+            margin: 0;
+        }
+    }
+</style>
+
+<div class="results-wrapper">
+    <div class="results-card">
+        
+        <h2 class="results-title">
+            🏆 Results for <%= test.title %>
+        </h2>
+        
+        <div class="summary-section">
+            <div class="summary-item">
+                <span class="summary-label">Final Score</span>
+                <p class="score-value">
+                    <%= submission.score %> / <%= test.questions.length %>
+                </p>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Time Taken</span>
+                <p class="time-value">
+                    <%= submission.timeTakenSeconds %> seconds
+                </p>
+            </div>
+        </div>
+
+        <h3 class="answers-header">
+            Your Selected Answers
+        </h3>
+        
+        <ul class="answer-list">
+            <% submission.answers.forEach(a => { %>
+                <li>
+                    <span class="question-ref">
+                        Question <%= a.questionIndex+1 %>
+                    </span>
+                    <span class="selected-option">
+                        Selected option <%= a.selectedIndex+1 %>
+                    </span>
+                </li>
+            <% }) %>
+            </ul>
+        
+    </div>
+</div>
